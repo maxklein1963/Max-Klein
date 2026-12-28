@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunset Skatepark</title>
+<style>
+  :root {
+    --base: #e0e5ec;
+    --sombra-oscura: #a3b1c6;
+    --luz: #ffffff;
+    --texto: #3b3f58;
+    --rosa: #ff3d8b;
+    --naranja: #ff7a1a;
+    --turquesa: #15c9c1;
+    --amarillo: #ffd23f;
+    --oscuro: #1b1030;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: center;
+    background: var(--base); font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif; padding: 24px;
+  }
+  .tarjeta {
+    width: min(100%, 1240px); padding: clamp(14px, 2.4vw, 28px); border-radius: 46px 46px 46px 14px; background: var(--base);
+    box-shadow: 14px 14px 28px var(--sombra-oscura), -14px -14px 28px var(--luz);
+  }
+  .escena {
+    position: relative; width: 100%; aspect-ratio: 1200 / 700; overflow: hidden; border-radius: 30px 10px 30px 10px;
+  }
+  .escena > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .relieve {
+    background: var(--base); color: var(--texto); font-weight: 800; text-transform: uppercase;
+    box-shadow: 8px 8px 16px var(--sombra-oscura), -8px -8px 16px var(--luz);
+    line-height: 1.15;
+  }
+  .texto { position: absolute; }
+  .cartel-top {
+    top: 4%; left: 50%; transform: translateX(-50%) skewX(-6deg); padding: 1.1% 2.6%; border-radius: 34px 10px 22px 14px / 12px 26px 8px 22px;
+    font-size: clamp(14px, 2.5vw, 28px); white-space: nowrap; letter-spacing: .5px;
+  }
+  .cartel-top span { color: var(--rosa); }
+  .lateral {
+    right: 3%; top: 26%; writing-mode: vertical-rl; transform: rotate(180deg); padding: 2% 1.2%; border-radius: 30px 8px 26px 14px / 14px 30px 10px 24px;
+    font-size: clamp(12px, 1.9vw, 22px); letter-spacing: 1px;
+  }
+  .lateral span { color: var(--turquesa); }
+  .suelo {
+    left: 38%; bottom: 22%; padding: .7% 1.6%; border-radius: 24px 6px 18px 10px / 8px 20px 6px 16px; transform: rotate(-4deg);
+    font-size: clamp(11px, 1.7vw, 20px); color: var(--rosa);
+  }
+  .sticker {
+    position: absolute; background: var(--amarillo); color: var(--oscuro); font-weight: 900; font-size: clamp(10px, 1.4vw, 17px);
+    padding: .6% 1.4%; border-radius: 46% 54% 38% 62% / 52% 44% 56% 48%; transform: rotate(12deg); box-shadow: 0 4px 10px rgba(0,0,0,.35); text-align: center; line-height: 1.05;
+    border: 3px dashed var(--oscuro);
+  }
+  .accesibilidad {
+    position: absolute; top: 4%; right: 3%; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    background: none; border: none; cursor: pointer; color: #fff; font: inherit; font-weight: 800;
+    font-size: clamp(10px, 1.4vw, 15px); text-shadow: 0 2px 6px rgba(0,0,0,.5);
+  }
+  .accesibilidad .circulo {
+    width: clamp(56px, 8vw, 88px); height: clamp(56px, 8vw, 88px); border-radius: 50%;
+    background: var(--base); display: grid; place-items: center; transition: box-shadow .2s, transform .2s;
+    box-shadow: 8px 8px 16px var(--sombra-oscura), -8px -8px 16px var(--luz);
+  }
+  .accesibilidad .circulo svg { stroke: var(--turquesa); }
+  .accesibilidad:hover .circulo, .accesibilidad:focus-visible .circulo {
+    box-shadow: inset 6px 6px 12px var(--sombra-oscura), inset -6px -6px 12px var(--luz);
+  }
+  .accesibilidad:focus-visible { outline: 3px solid var(--turquesa); outline-offset: 4px; border-radius: 16px; }
+  .boton-principal {
+    position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); padding: 1.4% 4.4%;
+    background: var(--base); color: var(--rosa); border: none; border-radius: 60px 22px 48px 30px / 30px 50px 22px 40px; font: inherit; font-weight: 900;
+    font-size: clamp(14px, 2.5vw, 28px); cursor: pointer; white-space: nowrap; text-transform: uppercase; letter-spacing: .5px;
+    box-shadow: 9px 9px 18px var(--sombra-oscura), -9px -9px 18px var(--luz); transition: box-shadow .2s;
+  }
+  .boton-principal:hover, .boton-principal:focus-visible {
+    box-shadow: inset 6px 6px 12px var(--sombra-oscura), inset -6px -6px 12px var(--luz); outline: none;
+  }
+  .boton-principal:active { box-shadow: inset 8px 8px 16px var(--sombra-oscura), inset -8px -8px 16px var(--luz); }
+  .mensaje {
+    position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); color: var(--texto);
+    background: var(--base); padding: 10px 18px; border-radius: 14px; font-size: 14px; font-weight: 700;
+    opacity: 0; transition: opacity .3s; pointer-events: none;
+    box-shadow: 6px 6px 12px var(--sombra-oscura), -6px -6px 12px var(--luz);
+  }
+  .mensaje.visible { opacity: 1; }
+  @media (max-width: 640px) {
+    .escena { aspect-ratio: 3 / 4; }
+    .lateral, .sticker { display: none; }
+    .suelo { left: 6%; bottom: 30%; }
+    .boton-principal { white-space: normal; width: 90%; text-align: center; }
+  }
+  .escena > svg:not(.grano) { filter: contrast(1.08) saturate(1.12) brightness(1.02); }
+  .grano { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .14; mix-blend-mode: overlay; pointer-events: none; z-index: 5; }
+  .vineta { position: absolute; inset: 0; pointer-events: none; z-index: 4; background: radial-gradient(ellipse at 55% 45%, rgba(0,0,0,0) 55%, rgba(20,8,30,.55) 100%); }
+  .destello { position: absolute; left: 70%; top: 14%; width: 26%; height: 26%; pointer-events: none; z-index: 3; background: radial-gradient(circle, rgba(255,250,220,.45), rgba(255,200,120,.12) 40%, transparent 70%); mix-blend-mode: screen; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="tarjeta">
+<main class="escena" role="img" aria-label="Two skaters performing tricks at a sunset urban skatepark, one climbing a curved ramp and the other dropping in, with a diverse crowd, graffiti walls and a chain-link fence">
+  <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1e1248"/>
+        <stop offset=".3" stop-color="#6b2a7a"/>
+        <stop offset=".55" stop-color="#ff3d8b"/>
+        <stop offset=".78" stop-color="#ff7a1a"/>
+        <stop offset="1" stop-color="#ffd23f"/>
+      </linearGradient>
+      <radialGradient id="sol" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#fffbe0"/>
+        <stop offset=".3" stop-color="#ffe46b" stop-opacity=".95"/>
+        <stop offset=".6" stop-color="#ff9d3a" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="rampa" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#0a8f8a"/>
+        <stop offset=".5" stop-color="#2fe3da"/>
+        <stop offset="1" stop-color="#0a6e6a"/>
+      </linearGradient>
+      <linearGradient id="piso" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8f5a9c"/>
+        <stop offset=".5" stop-color="#4a2a5e"/>
+        <stop offset="1" stop-color="#1d1030"/>
+      </linearGradient>
+      <linearGradient id="piel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e8a878"/>
+        <stop offset="1" stop-color="#9a5a34"/>
+      </linearGradient>
+      <linearGradient id="pielOscura" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d69a66"/>
+        <stop offset="1" stop-color="#6e3d20"/>
+      </linearGradient>
+      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffb070" stop-opacity="0"/>
+        <stop offset="1" stop-color="#ffd9a0" stop-opacity=".55"/>
+      </linearGradient>
+      <linearGradient id="tabla" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe066"/>
+        <stop offset="1" stop-color="#c9951a"/>
+      </linearGradient>
+      <filter id="desenfoque"><feGaussianBlur stdDeviation="3"/></filter>
+      <filter id="fondoDesenfocado" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.6"/></filter>
+      <pattern id="malla" width="18" height="18" patternUnits="userSpaceOnUse">
+        <path d="M0 0 L18 18 M18 0 L0 18" stroke="#c9d1dc" stroke-width="1.5" opacity=".55"/>
+      </pattern>
+    </defs>
+
+    <!-- Cielo, sol y destellos -->
+    <rect width="1200" height="700" fill="url(#cielo)"/>
+    <circle cx="880" cy="330" r="240" fill="url(#sol)"/>
+    <circle cx="880" cy="330" r="58" fill="#fffbe0"/>
+    <g fill="#fff3c4" opacity=".12">
+      <polygon points="880,330 760,60 800,60"/>
+      <polygon points="880,330 960,60 1000,60"/>
+      <polygon points="880,330 620,200 620,240"/>
+      <polygon points="880,330 1140,250 1140,290"/>
+    </g>
+
+    <!-- Skyline lejano -->
+    <g fill="#3a1d55" opacity=".8" filter="url(#fondoDesenfocado)">
+      <rect x="0" y="330" width="90" height="250"/><rect x="80" y="280" width="70" height="300"/>
+      <rect x="500" y="300" width="60" height="280"/><rect x="560" y="340" width="50" height="240"/>
+      <rect x="1080" y="290" width="80" height="290"/>
+    </g>
+    <g fill="#ffd27a" opacity=".5">
+      <rect x="12" y="350" width="6" height="8"/><rect x="34" y="380" width="6" height="8"/><rect x="92" y="310" width="6" height="8"/>
+      <rect x="512" y="330" width="6" height="8"/><rect x="1092" y="320" width="6" height="8"/><rect x="1132" y="360" width="6" height="8"/>
+    </g>
+
+    <!-- Muros con grafiti -->
+    <rect x="0" y="230" width="260" height="280" fill="#2b1446"/>
+    <rect x="940" y="200" width="260" height="310" fill="#2b1446"/>
+    <path d="M20 300 q60-60 120 0 t120 0 v80 h-240z" fill="#ff3d8b" opacity=".85"/>
+    <path d="M30 420 q70-50 140 10 v40 h-140z" fill="#15c9c1" opacity=".85"/>
+    <path d="M160 340 Q210 310 240 360 Q220 400 170 395 Z" fill="#ffd23f" opacity=".8"/>
+    <text x="36" y="380" font-family="Impact, Arial Black, sans-serif" font-size="58" fill="#ffd23f" transform="rotate(-8 36 380)">ROLL</text>
+    <text x="26" y="232" font-family="Impact, Arial Black, sans-serif" font-size="30" fill="#fff" opacity=".85" transform="rotate(-3 26 232)">NO LIMITS</text>
+    <path d="M980 260 q50 40 110 0 t100 10 v70 h-210z" fill="#ffd23f" opacity=".9"/>
+    <circle cx="1120" cy="350" r="34" fill="#ff7a1a" opacity=".9"/>
+    <path d="M1000 380 q40 -20 70 10 q20 30 -10 40 q-40 10 -60 -20z" fill="#ff3d8b" opacity=".75"/>
+    <text x="956" y="430" font-family="Impact, Arial Black, sans-serif" font-size="44" fill="#15c9c1" transform="rotate(6 956 430)">FLOW</text>
+    <text x="990" y="232" font-family="Impact, Arial Black, sans-serif" font-size="24" fill="#fff" opacity=".85" transform="rotate(4 990 232)">GRIND</text>
+
+    <!-- Formas geometricas mixtas -->
+    <polygon points="100,140 140,90 180,140" fill="#15c9c1" opacity=".3"/>
+    <polygon points="1040,120 1090,60 1140,120" fill="#ffd23f" opacity=".35"/>
+    <polygon points="600,150 630,180 600,210 570,180" fill="#ff7a1a" opacity=".3"/>
+    <polygon points="200,110 235,130 235,170 200,190 165,170 165,130" fill="none" stroke="#fff" stroke-width="3" opacity=".35"/>
+    <circle cx="700" cy="120" r="22" fill="none" stroke="#ff3d8b" stroke-width="4" stroke-dasharray="10 8" opacity=".45"/>
+
+    <!-- Valla de malla metálica -->
+    <rect x="0" y="520" width="1200" height="60" fill="url(#malla)" opacity=".35"/>
+    <rect x="0" y="516" width="1200" height="6" fill="#8c97a8" opacity=".7"/>
+
+    <!-- Público diverso al fondo -->
+    <g fill="#1b1030" opacity=".78" filter="url(#fondoDesenfocado)">
+      <circle cx="330" cy="430" r="16"/><path d="M314 446 h32 v70 a4 4 0 0 1 -4 4 h-24 a4 4 0 0 1 -4 -4z"/>
+      <circle cx="380" cy="425" r="18"/><path d="M362 443 h36 v76 a4 4 0 0 1 -4 4 h-28 a4 4 0 0 1 -4 -4z"/>
+      <circle cx="820" cy="438" r="15"/><path d="M806 452 h28 v64 a4 4 0 0 1 -4 4 h-20 a4 4 0 0 1 -4 -4z"/>
+      <circle cx="870" cy="430" r="17"/><path d="M855 446 h30 v72 a4 4 0 0 1 -4 4 h-22 a4 4 0 0 1 -4 -4z"/>
+      <circle cx="1010" cy="440" r="16"/><path d="M996 455 h28 v60 a4 4 0 0 1 -4 4 h-20 a4 4 0 0 1 -4 -4z"/>
+    </g>
+    <!-- Persona con gorra y casco de fondo -->
+    <g fill="#2a1540" opacity=".7">
+      <circle cx="600" cy="470" r="13"/><path d="M588 484 h24 v50 h-24z"/>
+      <path d="M586 466 q14 -12 28 0 z"/>
+    </g>
+
+    <!-- Rieles y bordillos -->
+    <rect x="230" y="598" width="90" height="10" rx="3" fill="#cfd6e0"/>
+    <rect x="236" y="608" width="8" height="30" fill="#6b7585"/><rect x="310" y="608" width="8" height="30" fill="#6b7585"/>
+    <rect x="860" y="600" width="170" height="8" rx="3" fill="#cfd6e0"/>
+
+    <!-- Rampa curva -->
+    <path d="M300 560 Q520 300 760 560 Z" fill="url(#rampa)"/>
+    <path d="M300 560 Q520 300 760 560" fill="none" stroke="#fff" stroke-width="5" opacity=".75"/>
+    <path d="M318 560 Q525 330 745 560" fill="none" stroke="#b8fff8" stroke-width="2" opacity=".5"/>
+    <path d="M300 575 L760 575 L760 600 L300 600z" fill="#0a6e6a"/>
+    <rect x="300" y="575" width="460" height="3" fill="#7ff9f1" opacity=".6"/>
+
+    <!-- Piso con reflejo -->
+    <rect x="0" y="575" width="1200" height="125" fill="url(#piso)"/>
+    <ellipse cx="520" cy="640" rx="360" ry="22" fill="#ffb070" opacity=".12"/>
+    <rect x="0" y="574" width="1200" height="4" fill="#ffd23f" opacity=".6"/>
+
+    <!-- Estela de movimiento -->
+    <path d="M220 470 Q280 450 330 480" stroke="#fff" stroke-width="3" fill="none" opacity=".3" stroke-dasharray="14 10"/>
+    <path d="M700 440 Q760 420 800 460" stroke="#fff" stroke-width="3" fill="none" opacity=".25" stroke-dasharray="12 9"/>
+
+    <!-- Sombras de los patinadores -->
+    <ellipse cx="420" cy="590" rx="80" ry="8" fill="#000" opacity=".35" filter="url(#desenfoque)"/>
+    <ellipse cx="650" cy="595" rx="80" ry="8" fill="#000" opacity=".35" filter="url(#desenfoque)"/>
+
+    <!-- Patinador 1 subiendo la rampa (izquierda) -->
+    <g transform="translate(420 395) rotate(-22)">
+      <path d="M-8 60 L4 100" stroke="#1b2a4a" stroke-width="22" stroke-linecap="round"/>
+      <path d="M-8 60 L4 100" stroke="#000" stroke-width="2" opacity=".2" stroke-linecap="round"/>
+      <path d="M6 60 L22 100" stroke="#2c3e66" stroke-width="22" stroke-linecap="round"/>
+      <path d="M6 60 L22 100" stroke="#ffffff" stroke-width="3" opacity=".15" stroke-linecap="round"/>
+      <ellipse cx="6" cy="104" rx="11" ry="6" fill="#fff"/>
+      <ellipse cx="26" cy="104" rx="11" ry="6" fill="#fff"/>
+      <rect x="-48" y="108" width="96" height="12" rx="6" fill="url(#tabla)"/>
+      <circle cx="-30" cy="124" r="8" fill="#1b1030"/><circle cx="30" cy="124" r="8" fill="#1b1030"/>
+      <circle cx="-30" cy="124" r="3" fill="#8ad"/><circle cx="30" cy="124" r="3" fill="#8ad"/>
+      <path d="M-16 -8 Q4 -14 20 -8 L22 70 Q4 76 -12 70 Z" fill="#ff3d8b"/>
+      <path d="M-14 -4 Q0 -10 8 0 L6 60 Q-6 62 -12 58 Z" fill="#ff8fb8" opacity=".35"/>
+      <rect x="-12" y="30" width="34" height="5" fill="#ffd23f" opacity=".9"/>
+      <path d="M-10 4 L-40 -20" stroke="#ffd23f" stroke-width="14" stroke-linecap="round"/>
+      <path d="M14 2 L44 -16" stroke="#ffd23f" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="-42" cy="-22" r="6" fill="url(#piel)"/><circle cx="46" cy="-18" r="6" fill="url(#piel)"/>
+      <circle cx="4" cy="-28" r="18" fill="url(#piel)"/>
+      <path d="M-19 -24 Q-19 -50 4 -50 Q23 -50 23 -24 Z" fill="#15c9c1" stroke="#0a6e6a" stroke-width="2"/>
+      <path d="M-10 -24 Q4 -14 16 -24" stroke="#1b1030" stroke-width="2" fill="none"/>
+      <circle cx="10" cy="-30" r="2" fill="#1b1030"/>
+    </g>
+
+    <!-- Patinador 2 bajando la rampa (derecha) -->
+    <g transform="translate(640 420) rotate(18)">
+      <path d="M-8 60 L-18 100" stroke="#0f1a2e" stroke-width="22" stroke-linecap="round"/>
+      <path d="M6 60 L18 100" stroke="#1f2a44" stroke-width="22" stroke-linecap="round"/>
+      <ellipse cx="-20" cy="104" rx="11" ry="6" fill="#ff3d8b"/>
+      <ellipse cx="20" cy="104" rx="11" ry="6" fill="#ff3d8b"/>
+      <rect x="-48" y="108" width="96" height="12" rx="6" fill="#15c9c1"/>
+      <rect x="-48" y="108" width="96" height="3" rx="1.5" fill="#b8fff8" opacity=".6"/>
+      <circle cx="-30" cy="124" r="8" fill="#1b1030"/><circle cx="30" cy="124" r="8" fill="#1b1030"/>
+      <circle cx="-30" cy="124" r="3" fill="#8ad"/><circle cx="30" cy="124" r="3" fill="#8ad"/>
+      <path d="M-16 -8 Q4 -14 20 -8 L22 70 Q4 76 -12 70 Z" fill="#ffd23f"/>
+      <path d="M-14 -4 Q0 -10 8 0 L6 60 Q-6 62 -12 58 Z" fill="#fff6a6" opacity=".35"/>
+      <path d="M-12 40 L20 40" stroke="#1b1030" stroke-width="5" opacity=".6"/>
+      <path d="M-10 6 L-44 30" stroke="#ff3d8b" stroke-width="14" stroke-linecap="round"/>
+      <path d="M14 0 L46 -26" stroke="#ff3d8b" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="-46" cy="32" r="6" fill="url(#pielOscura)"/><circle cx="48" cy="-28" r="6" fill="url(#pielOscura)"/>
+      <circle cx="4" cy="-28" r="18" fill="url(#pielOscura)"/>
+      <path d="M-19 -24 Q-19 -50 4 -50 Q23 -50 23 -24 Z" fill="#ff3d8b" stroke="#1b1030" stroke-width="2"/>
+      <path d="M-10 -24 Q4 -14 16 -24" stroke="#1b1030" stroke-width="2" fill="none"/>
+      <circle cx="10" cy="-26" r="2" fill="#1b1030"/>
+    </g>
+
+    <!-- Patinadores de fondo -->
+    <g>
+      <g transform="translate(150 470)"><rect x="-6" y="0" width="22" height="60" rx="9" fill="#ffd23f"/><circle cx="5" cy="-12" r="13" fill="url(#pielOscura)"/><path d="M-8 -12 Q-8 -28 5 -28 Q18 -28 18 -12 Z" fill="#ffd23f"/><ellipse cx="5" cy="74" rx="26" ry="5" fill="#000" opacity=".3"/><rect x="-18" y="64" width="46" height="9" rx="4" fill="#ff3d8b"/></g>
+      <g transform="translate(1000 500)"><rect x="-6" y="0" width="22" height="60" rx="9" fill="#ff3d8b"/><circle cx="5" cy="-12" r="13" fill="#c68642"/><path d="M-8 -12 Q-8 -28 5 -28 Q18 -28 18 -12 Z" fill="#15c9c1"/><ellipse cx="5" cy="74" rx="26" ry="5" fill="#000" opacity=".3"/><rect x="-18" y="64" width="46" height="9" rx="4" fill="#15c9c1"/></g>
+      <g transform="translate(1100 540)"><rect x="-6" y="0" width="20" height="50" rx="8" fill="#15c9c1"/><circle cx="4" cy="-10" r="11" fill="url(#piel)"/><path d="M-7 -10 Q-7 -24 4 -24 Q15 -24 15 -10 Z" fill="#ff3d8b"/><rect x="-18" y="54" width="44" height="8" rx="4" fill="#ffd23f"/></g>
+    </g>
+
+    <!-- Variedad de personas: nino, figura con vestido y persona con brazo alzado -->
+    <g transform="translate(560 500)"><circle cx="0" cy="-10" r="9" fill="#c68642"/><rect x="-7" y="0" width="14" height="40" rx="6" fill="#ff7a1a"/><rect x="-10" y="38" width="8" height="30" fill="#1b2a4a"/><rect x="2" y="38" width="8" height="30" fill="#1b2a4a"/></g>
+    <g transform="translate(740 470)"><circle cx="0" cy="-20" r="13" fill="#8a4b2b"/><path d="M-14 -20 Q0 -44 14 -20 L16 -4 L-16 -4 Z" fill="#3b1f5c"/><path d="M-12 -2 L12 -2 L20 60 L-20 60 Z" fill="#ff3d8b"/></g>
+    <g transform="translate(900 560)"><circle cx="0" cy="-30" r="12" fill="#e8a878"/><rect x="-8" y="-18" width="16" height="50" rx="7" fill="#15c9c1"/><path d="M-8 -12 L-26 -40" stroke="#15c9c1" stroke-width="7" stroke-linecap="round"/></g>
+
+    <!-- Partículas de polvo al atardecer -->
+    <g fill="#fff3c4" opacity=".5">
+      <circle cx="250" cy="300" r="2"/><circle cx="610" cy="240" r="1.5"/><circle cx="700" cy="320" r="2"/>
+      <circle cx="900" cy="470" r="1.5"/><circle cx="140" cy="380" r="2"/><circle cx="560" cy="180" r="1.5"/>
+    </g>
+
+    <!-- Neblina cálida baja -->
+    <rect x="0" y="500" width="1200" height="200" fill="url(#haze)"/>
+  </svg>
+
+  <div class="destello" aria-hidden="true"></div>
+  <div class="vineta" aria-hidden="true"></div>
+  <svg class="grano" aria-hidden="true"><filter id="ruido"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#ruido)"/></svg>
+  <div class="texto relieve cartel-top">SAFETY: wear a helmet and <span>protective gear</span></div>
+  <div class="texto relieve lateral">ATHLETES <span>come first</span></div>
+  <div class="texto relieve suelo">Be careful!</div>
+
+  <div class="sticker" style="left:6%; top:58%;">PRO<br>SERIES<br>2027</div>
+  <div class="sticker" style="left:72%; top:14%; background:#15c9c1; color:#fff;">SPEED.<br>STYLE.<br>SAFETY.</div>
+
+  <button class="accesibilidad" type="button" aria-label="Accessibility" onclick="mostrar('Accessibility panel (demo)')">
+    <span class="circulo" aria-hidden="true">
+      <svg width="50%" height="50%" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="4.5" r="2"/>
+        <path d="M4 8l8 1.5 8-1.5"/>
+        <path d="M12 9.5V14"/>
+        <path d="M8.5 21l3.5-7 3.5 7"/>
+        <path d="M6 13.5a6.5 6.5 0 1 0 0 0"/>
+      </svg>
+    </span>
+    Accessibility
+  </button>
+
+  <button class="boton-principal" type="button" onclick="mostrar('Let\'s skate!')">Skating is the best thing in the world</button>
+
+  <div class="mensaje" id="mensaje" role="status" aria-live="polite"></div>
+</main>
+</div>
+<script>
+  function mostrar(texto) {
+    const m = document.getElementById('mensaje');
+    m.textContent = texto;
+    m.classList.add('visible');
+    clearTimeout(window._t);
+    window._t = setTimeout(() => m.classList.remove('visible'), 2200);
+  }
+</script>
+</body>
+</html>
